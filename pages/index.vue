@@ -586,9 +586,12 @@ useHead({
     </section>
 
     <footer class="footer">
-      <div>
-        <strong>R&L Uniform</strong>
-        <span>Workwear manufacturer for global B2B buyers</span>
+      <div class="footer-brand">
+        <img :src="logoImage" alt="R&L Uniform logo">
+        <div>
+          <strong>R&L Uniform</strong>
+          <span>Workwear manufacturer for global B2B buyers</span>
+        </div>
       </div>
       <a href="#quote">Request Quote</a>
     </footer>

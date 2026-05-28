@@ -12,3 +12,4 @@ yarn-error.log*
 .playwright-mcp/
 *.png
 !assets/**/*.png
+!public/**/*.png
