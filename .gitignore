@@ -1,0 +1,14 @@
+.nuxt
+.output
+node_modules
+dist
+.env
+.env.*
+!.env.example
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.playwright-mcp/
+*.png
+!assets/**/*.png
