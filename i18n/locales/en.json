@@ -1,0 +1,172 @@
+{
+  "seo": {
+    "title": "Custom Workwear & Protective Clothing Manufacturer in China",
+    "description": "R&L Uniform manufactures custom workwear, FR coveralls, hi-vis safety apparel and industrial uniforms for global B2B buyers. OEM/ODM, bulk orders and factory-direct sourcing.",
+    "ogDescription": "Factory-direct OEM/ODM workwear, safety apparel and industrial uniforms for global B2B procurement teams."
+  },
+  "nav": {
+    "products": "Products",
+    "factory": "Factory",
+    "partners": "Partners",
+    "standards": "Standards",
+    "contact": "Contact",
+    "quote": "Get Quote",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "OEM / ODM workwear factory in China",
+    "title": "Custom Workwear & Protective Clothing for Global B2B Buyers",
+    "lede": "Factory-direct uniforms, FR coveralls, hi-vis apparel and industrial workwear for bulk procurement, private label programs and certified supply chains.",
+    "requestQuote": "Request a Quote",
+    "viewProducts": "View Product Range",
+    "proof1": "20+ years",
+    "proof2": "1,200+ workers",
+    "proof3": "1M+ annual pcs",
+    "imageAlt": "R&L Uniform sample room and workwear products"
+  },
+  "quickForm": {
+    "title": "Get Factory Quote & Sample Options",
+    "intro": "Send a short sourcing brief. We reply with fabric, MOQ and price direction.",
+    "product": "Product needed",
+    "productPlaceholder": "FR coverall, hi-vis vest...",
+    "quantity": "Target quantity",
+    "quantityPlaceholder": "e.g. 3,000 pcs",
+    "standard": "Required standard",
+    "standardPlaceholder": "EN ISO 20471, FR, OEKO-TEX...",
+    "contact": "Email / WhatsApp",
+    "contactPlaceholder": "Your contact",
+    "thanks": "Thanks. The production team will review your brief.",
+    "replyTarget": "Reply target: within 24 hours"
+  },
+  "stats": {
+    "years": "Years of workwear manufacturing",
+    "workers": "Skilled production workers",
+    "capacity": "Pieces annual capacity",
+    "area": "Factory and production area"
+  },
+  "products": {
+    "eyebrow": "Product range",
+    "title": "Built around procurement categories buyers actually search for",
+    "copy": "Each card should answer a buyer's first question: can this factory make the garment type I am sourcing, and can it support the standards my market requires?",
+    "frTitle": "FR Coveralls",
+    "frDescription": "Flame-resistant coveralls for oil, gas, utilities and industrial teams.",
+    "frProof": "EN ISO 11612 / NFPA options",
+    "hiVisTitle": "Hi-Vis Workwear",
+    "hiVisDescription": "Reflective jackets, pants and vests for roadside, logistics and field crews.",
+    "hiVisProof": "EN ISO 20471 ready",
+    "uniformTitle": "Industrial Uniforms",
+    "uniformDescription": "Work shirts, pants, jackets and complete sets for large uniform programs.",
+    "uniformProof": "Logo, color and fabric custom",
+    "vestTitle": "Safety Vests",
+    "vestDescription": "Lightweight reflective vests for fast reorder needs and bulk distribution.",
+    "vestProof": "Bulk order friendly",
+    "customSet": "Custom Workwear Set"
+  },
+  "factory": {
+    "imageAlt": "R&L Uniform factory showroom and production capability",
+    "eyebrow": "Factory capability",
+    "title": "Make the buyer believe you can handle their order before they ask",
+    "copy": "Procurement teams need proof, not slogans. Scale, customization, inspection and document support should be visible before they send an RFQ.",
+    "metricAreas": "Production and sample areas",
+    "metricResponse": "Quotation response target",
+    "metricCustom": "Logo, fabric and trim custom",
+    "metricQc": "Inline and final inspection",
+    "signalOem": "OEM / ODM programs",
+    "signalLogo": "Custom logo and trim",
+    "signalFabric": "Fabric sourcing support",
+    "signalInspection": "Inline quality inspection",
+    "signalDocs": "Export documentation",
+    "signalSample": "Sample development"
+  },
+  "gallery": {
+    "eyebrow": "Factory strength",
+    "title": "Show the production scale behind the quote",
+    "copy": "Factory visibility reduces B2B purchase risk. These scenes show production environment, sampling, inspection and delivery capability before a buyer sends an inquiry.",
+    "sampleRoom": "Sample room and workwear display",
+    "production": "Production workshop",
+    "cutting": "Cutting and preparation",
+    "sewing": "Sewing production line",
+    "inspection": "Quality inspection",
+    "packing": "Packing and delivery",
+    "capacity": "Export-ready production capacity"
+  },
+  "process": {
+    "eyebrow": "Procurement flow",
+    "title": "A clearer next step for buyers who are ready to source",
+    "copy": "The page turns a vague contact action into a simple sourcing workflow with less friction.",
+    "step1Title": "Send requirements",
+    "step1Copy": "Share garment type, quantity, fabric, logo and certification needs.",
+    "step2Title": "Confirm options",
+    "step2Copy": "Receive fabric direction, customization advice and pricing structure.",
+    "step3Title": "Approve sample",
+    "step3Copy": "Finalize fit, construction, packing and private label details.",
+    "step4Title": "Start production",
+    "step4Copy": "Move into bulk production, inspection and export shipment."
+  },
+  "video": {
+    "eyebrow": "Factory video",
+    "title": "Let buyers see the production environment before they inquire",
+    "copy": "A factory video helps overseas procurement teams quickly verify that the supplier is real, scaled and relevant to workwear manufacturing.",
+    "titleAttr": "R&L Uniform factory introduction video"
+  },
+  "partners": {
+    "eyebrow": "Cooperative partners",
+    "title": "Trusted by global brands and corporate uniform buyers",
+    "copy": "Selected cooperative brands and long-term supply references. This section helps new buyers quickly understand that the factory has experience serving organized B2B programs."
+  },
+  "standards": {
+    "eyebrow": "Trust signals",
+    "title": "Certificates & compliance documents available on request",
+    "copy": "For protective workwear, buyers need more than product photos. Put standards, testing cues and document availability close to the inquiry path.",
+    "hiVis": "Hi-vis garment programs",
+    "fr": "FR fabric and garment options",
+    "oeko": "Material safety documentation",
+    "qc": "Inline and final inspection",
+    "docEyebrow": "Documentation support",
+    "docTitle": "Give procurement teams a reason to continue the conversation",
+    "docCopy": "Pair standard labels with real certificate images and state clearly that compliance files, fabric details and inspection records can be shared during supplier evaluation.",
+    "certAlt": "Authoritative certification",
+    "certLabel": "Certificate"
+  },
+  "quote": {
+    "eyebrow": "Start with a sourcing brief",
+    "title": "Send your workwear requirements",
+    "copy": "Get fabric suggestions, MOQ direction, sample options and quotation guidance from the factory team. A clear brief helps us respond faster and more accurately.",
+    "formTitle": "Request pricing, MOQ and sample options",
+    "name": "Name",
+    "email": "Company email",
+    "category": "Product category",
+    "quantity": "Estimated quantity",
+    "quantityPlaceholder": "e.g. 5,000 pcs",
+    "market": "Destination market",
+    "marketPlaceholder": "Germany, UAE, USA...",
+    "requirements": "Requirements",
+    "requirementsPlaceholder": "Fabric, certification, logo, sizes, packaging...",
+    "submit": "Get Factory Quote"
+  },
+  "footer": {
+    "tagline": "Workwear manufacturer for global B2B buyers",
+    "requestQuote": "Request Quote"
+  },
+  "timedModal": {
+    "close": "Close offer modal",
+    "eyebrow": "Limited sourcing offer",
+    "title": "Get a Free Workwear Sample",
+    "body": "Send your requirements now and our factory team will reply with fabric advice, MOQ direction and sample options.",
+    "countdown": "Offer countdown",
+    "product": "Product needed",
+    "productPlaceholder": "FR coverall, hi-vis vest...",
+    "quantity": "Quantity",
+    "quantityPlaceholder": "e.g. 3,000 pcs",
+    "contact": "Email / WhatsApp",
+    "contactPlaceholder": "Your contact",
+    "submit": "Claim Free Sample Consultation"
+  },
+  "successModal": {
+    "close": "Close success message",
+    "eyebrow": "Inquiry received",
+    "title": "Sent Successfully!",
+    "body": "We will contact you as soon as possible.",
+    "button": "Got it"
+  }
+}

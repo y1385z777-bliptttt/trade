@@ -1,5 +1,5 @@
 <template>
-  <button class="interactive-hover-button" type="submit">
+  <button class="interactive-hover-button" type="submit" :disabled="disabled">
     <span class="interactive-hover-button__label">{{ text }}</span>
     <span class="interactive-hover-button__icon" aria-hidden="true">→</span>
   </button>
@@ -9,9 +9,11 @@
 withDefaults(
   defineProps<{
     text?: string
+    disabled?: boolean
   }>(),
   {
-    text: 'Send Requirements'
+    text: 'Send Requirements',
+    disabled: false
   }
 )
 </script>
@@ -61,5 +63,11 @@ withDefaults(
 
 .interactive-hover-button:hover .interactive-hover-button__icon {
   transform: translateX(4px);
+}
+
+.interactive-hover-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
 }
 </style>

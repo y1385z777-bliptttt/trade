@@ -1,4 +1,36 @@
 <script setup lang="ts">
+import USelect from '@nuxt/ui/runtime/components/Select.vue'
+
+const { t, locale, locales, setLocale } = useI18n()
+
+const selectedLocale = computed({
+  get: () => locale.value,
+  set: (value) => {
+    setLocale(value as typeof locale.value)
+  }
+})
+
+const localeItems = computed(() =>
+  locales.value.map((item) => {
+    return {
+      label: item.name ?? item.code,
+      value: item.code
+    }
+  })
+)
+
+const localeSelectUi = {
+  base: 'min-h-[46px] bg-white text-[#171717] border border-[#d9d2c9] shadow-none ring-0 focus:ring-0 focus-visible:ring-0 focus:outline-none focus-visible:outline-none font-bold',
+  value: 'text-[#171717] font-bold',
+  placeholder: 'text-[#171717]',
+  trailingIcon: 'text-[#171717]',
+  content: 'bg-white text-[#171717] border border-[#d9d2c9] ring-0 shadow-lg',
+  viewport: 'bg-white divide-y-0',
+  item: 'bg-white text-[#171717] data-highlighted:bg-[#f6f3ef] data-highlighted:text-[#171717] before:bg-transparent',
+  itemLabel: 'text-[#171717] font-semibold',
+  itemTrailingIcon: 'text-[#e85d24]'
+}
+
 const assetModules = import.meta.glob('../assets/image/*', {
   eager: true,
   import: 'default'
@@ -36,62 +68,62 @@ const gongchang = imageByName('gongchang.png')
 const authoritativeCertification = imageByName('AuthoritativeCertification.png')
 
 const partnerLogos = imagesByPrefix('CooperativeBrand')
-const factoryGallery = [
-  { image: sampleRoomImage, title: 'Sample room and workwear display' },
+const factoryGallery = computed(() => [
+  { image: sampleRoomImage, title: t('gallery.sampleRoom') },
   ...imagesByPrefix('工厂').slice(1).map((item, index) => ({
     ...item,
     title: [
-      'Production workshop',
-      'Cutting and preparation',
-      'Sewing production line',
-      'Quality inspection',
-      'Packing and delivery',
-      'Export-ready production capacity'
+      t('gallery.production'),
+      t('gallery.cutting'),
+      t('gallery.sewing'),
+      t('gallery.inspection'),
+      t('gallery.packing'),
+      t('gallery.capacity')
     ][index] ?? item.name
   }))
-].filter((item) => item.image)
+].filter((item) => item.image))
 
-const productCategories = [
+const productCategories = computed(() => [
   {
-    title: 'FR Coveralls',
-    description: 'Flame-resistant coveralls for oil, gas, utilities and industrial teams.',
-    proof: 'EN ISO 11612 / NFPA options',
+    title: t('products.frTitle'),
+    description: t('products.frDescription'),
+    proof: t('products.frProof'),
     image: frWorkwearImage
   },
   {
-    title: 'Hi-Vis Workwear',
-    description: 'Reflective jackets, pants and vests for roadside, logistics and field crews.',
-    proof: 'EN ISO 20471 ready',
+    title: t('products.hiVisTitle'),
+    description: t('products.hiVisDescription'),
+    proof: t('products.hiVisProof'),
     image: workwearImage
   },
   {
-    title: 'Industrial Uniforms',
-    description: 'Work shirts, pants, jackets and complete sets for large uniform programs.',
-    proof: 'Logo, color and fabric custom',
+    title: t('products.uniformTitle'),
+    description: t('products.uniformDescription'),
+    proof: t('products.uniformProof'),
     image: frWorkwearImageTwo
   },
   {
-    title: 'Safety Vests',
-    description: 'Lightweight reflective vests for fast reorder needs and bulk distribution.',
-    proof: 'Bulk order friendly',
+    title: t('products.vestTitle'),
+    description: t('products.vestDescription'),
+    proof: t('products.vestProof'),
     image: workwearImage2
   }
-]
+])
 
-const proofStats = [
+const proofStats = computed(() => [
   {
     target: 20,
-    label: 'Years of workwear manufacturing',
+    label: t('stats.years'),
     format: (value: number) => `${Math.round(value)}+`
   },
   {
     target: 1200,
-    label: 'Skilled production workers',
+    label: t('stats.workers'),
     format: (value: number) => `${Math.round(value).toLocaleString()}+`
   },
   {
     target: 1000000,
-    label: 'Pieces annual capacity',
+    label: t('stats.capacity'),
     format: (value: number) => {
       if (value >= 1000000) return '1M+'
       if (value >= 1000) return `${Math.round(value / 1000)}K+`
@@ -100,62 +132,112 @@ const proofStats = [
   },
   {
     target: 15000,
-    label: 'Factory and production area',
+    label: t('stats.area'),
     format: (value: number) => `${Math.round(value).toLocaleString()} sqm`
   }
-]
+])
 
-const factoryMetrics = [
-  ['6+', 'Production and sample areas'],
-  ['24h', 'Quotation response target'],
-  ['OEM', 'Logo, fabric and trim custom'],
-  ['QC', 'Inline and final inspection']
-]
+const factoryMetrics = computed(() => [
+  ['6+', t('factory.metricAreas')],
+  ['24h', t('factory.metricResponse')],
+  ['OEM', t('factory.metricCustom')],
+  ['QC', t('factory.metricQc')]
+])
 
-const navItems = [
-  { id: 'products', label: 'Products' },
-  { id: 'factory', label: 'Factory' },
-  { id: 'partners', label: 'Partners' },
-  { id: 'standards', label: 'Standards' },
-  { id: 'quote', label: 'Contact' }
-]
+const navItems = computed(() => [
+  { id: 'products', label: t('nav.products') },
+  { id: 'factory', label: t('nav.factory') },
+  { id: 'partners', label: t('nav.partners') },
+  { id: 'standards', label: t('nav.standards') },
+  { id: 'quote', label: t('nav.contact') }
+])
 
-const sourcingSteps = [
-  ['01', 'Send requirements', 'Share garment type, quantity, fabric, logo and certification needs.'],
-  ['02', 'Confirm options', 'Receive fabric direction, customization advice and pricing structure.'],
-  ['03', 'Approve sample', 'Finalize fit, construction, packing and private label details.'],
-  ['04', 'Start production', 'Move into bulk production, inspection and export shipment.']
-]
+const sourcingSteps = computed(() => [
+  ['01', t('process.step1Title'), t('process.step1Copy')],
+  ['02', t('process.step2Title'), t('process.step2Copy')],
+  ['03', t('process.step3Title'), t('process.step3Copy')],
+  ['04', t('process.step4Title'), t('process.step4Copy')]
+])
 
-const trustSignals = [
-  'OEM / ODM programs',
-  'Custom logo and trim',
-  'Fabric sourcing support',
-  'Inline quality inspection',
-  'Export documentation',
-  'Sample development'
-]
+const trustSignals = computed(() => [
+  t('factory.signalOem'),
+  t('factory.signalLogo'),
+  t('factory.signalFabric'),
+  t('factory.signalInspection'),
+  t('factory.signalDocs'),
+  t('factory.signalSample')
+])
 
-const certificates = imagesByPrefix('证书').map((item, index) => ({
-  title: `Certificate 0${index + 1}`,
+const certificates = computed(() => imagesByPrefix('证书').map((item, index) => ({
+  title: `${t('standards.certLabel')} 0${index + 1}`,
   image: item.image
-}))
+})))
 
 const submitted = ref(false)
-const activeSection = ref(navItems[0].id)
+const submitting = ref(false)
+const successModalOpen = ref(false)
+const timedInquiryOpen = ref(false)
+const formErrors = reactive<Record<string, string>>({})
+const activeSection = ref('products')
 const statsSection = ref<HTMLElement | null>(null)
-const animatedStats = ref(proofStats.map(() => 0))
+const animatedStats = ref(proofStats.value.map(() => 0))
 let statsObserver: IntersectionObserver | null = null
 let statsAnimationFrame = 0
 let hasAnimatedStats = false
+let timedInquiryTimer: ReturnType<typeof setTimeout> | undefined
 
-const handleSubmit = () => {
-  submitted.value = true
+const sendInquiry = async (payload: Record<string, FormDataEntryValue | string>) => {
+  submitting.value = true
+  try {
+    await $fetch('/api/inquiry', {
+      method: 'POST',
+      body: payload
+    })
+
+    submitted.value = true
+    timedInquiryOpen.value = false
+    successModalOpen.value = true
+  } catch (error) {
+    console.error('Failed to send inquiry', error)
+  } finally {
+    submitting.value = false
+  }
+}
+
+const handleSubmit = async (event: Event, source: string) => {
+  const form = event.currentTarget as HTMLFormElement
+  const payload = Object.fromEntries(new FormData(form))
+  const contactValue = String(payload.contact ?? payload.email ?? '').trim()
+  const errorKey = source === 'Main quote form' ? 'quote' : 'quick'
+
+  formErrors[errorKey] = ''
+
+  if (!contactValue) {
+    formErrors[errorKey] = 'Please enter your email or WhatsApp.'
+    return
+  }
+
+  await sendInquiry({
+    ...payload,
+    source
+  })
+}
+
+const handleTimedInquirySubmit = async (payload: Record<string, string>) => {
+  await sendInquiry({
+    ...payload,
+    source: 'Timed free sample modal'
+  })
+}
+
+const closeTimedInquiry = () => {
+  timedInquiryOpen.value = false
 }
 
 const updateActiveSection = () => {
   const offset = 130
   const current = navItems
+    .value
     .map((item) => {
       const element = document.getElementById(item.id)
       return element
@@ -169,7 +251,7 @@ const updateActiveSection = () => {
     .reverse()
     .find((item) => item && item.top <= offset)
 
-  activeSection.value = current?.id ?? navItems[0].id
+  activeSection.value = current?.id ?? navItems.value[0]?.id ?? 'products'
 }
 
 const animateStats = () => {
@@ -183,12 +265,12 @@ const animateStats = () => {
     const progress = Math.min((now - startTime) / duration, 1)
     const eased = 1 - Math.pow(1 - progress, 3)
 
-    animatedStats.value = proofStats.map((stat) => stat.target * eased)
+    animatedStats.value = proofStats.value.map((stat) => stat.target * eased)
 
     if (progress < 1) {
       statsAnimationFrame = requestAnimationFrame(tick)
     } else {
-      animatedStats.value = proofStats.map((stat) => stat.target)
+      animatedStats.value = proofStats.value.map((stat) => stat.target)
     }
   }
 
@@ -198,6 +280,12 @@ const animateStats = () => {
 onMounted(() => {
   updateActiveSection()
   window.addEventListener('scroll', updateActiveSection, { passive: true })
+
+  timedInquiryTimer = setTimeout(() => {
+    if (!submitted.value && !successModalOpen.value) {
+      timedInquiryOpen.value = true
+    }
+  }, 10000)
 
   if (statsSection.value) {
     statsObserver = new IntersectionObserver(
@@ -217,20 +305,23 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateActiveSection)
   statsObserver?.disconnect()
   cancelAnimationFrame(statsAnimationFrame)
+  if (timedInquiryTimer) clearTimeout(timedInquiryTimer)
 })
 
 useSeoMeta({
-  title: 'Custom Workwear & Protective Clothing Manufacturer in China',
-  description:
-    'R&L Uniform manufactures custom workwear, FR coveralls, hi-vis safety apparel and industrial uniforms for global B2B buyers. OEM/ODM, bulk orders and factory-direct sourcing.',
-  ogTitle: 'Custom Workwear & Protective Clothing Manufacturer in China',
-  ogDescription:
-    'Factory-direct OEM/ODM workwear, safety apparel and industrial uniforms for global B2B procurement teams.',
+  title: () => t('seo.title'),
+  description: () => t('seo.description'),
+  ogTitle: () => t('seo.title'),
+  ogDescription: () => t('seo.ogDescription'),
   ogType: 'website',
   twitterCard: 'summary_large_image'
 })
 
-useHead({
+useHead(() => ({
+  htmlAttrs: {
+    lang: locale.value,
+    dir: locale.value === 'ar' ? 'rtl' : 'ltr'
+  },
   script: [
     {
       type: 'application/ld+json',
@@ -247,7 +338,7 @@ useHead({
           addressLocality: 'Shanghai',
           addressCountry: 'CN'
         },
-        makesOffer: productCategories.map((item) => ({
+        makesOffer: productCategories.value.map((item) => ({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Product',
@@ -258,7 +349,8 @@ useHead({
       })
     }
   ]
-})
+}))
+
 </script>
 
 <template>
@@ -275,7 +367,19 @@ useHead({
         </a>
       </nav>
 
-      <a class="nav-cta" href="#quote">Get Quote</a>
+      <div class="nav-actions">
+        <USelect
+          v-model="selectedLocale"
+          class="language-select"
+          :aria-label="t('nav.language')"
+          :items="localeItems"
+          :ui="localeSelectUi"
+          color="neutral"
+          size="md"
+          variant="outline"
+        />
+        <a class="nav-cta" href="#quote">{{ t('nav.quote') }}</a>
+      </div>
     </header>
 
     <section class="hero section-dark">
@@ -284,32 +388,31 @@ useHead({
       </div>
 
       <div class="hero-copy">
-        <p class="eyebrow">OEM / ODM workwear factory in China</p>
+        <p class="eyebrow">{{ t('hero.eyebrow') }}</p>
         <h1>
           <RadiantText :duration="5">
-            Custom Workwear & Protective Clothing for Global B2B Buyers
+            {{ t('hero.title') }}
           </RadiantText>
         </h1>
         <p class="hero-lede">
-          Factory-direct uniforms, FR coveralls, hi-vis apparel and industrial workwear for bulk
-          procurement, private label programs and certified supply chains.
+          {{ t('hero.lede') }}
         </p>
 
         <div class="hero-actions" aria-label="Hero actions">
-          <a class="button button-primary" href="#quote">Request a Quote</a>
-          <a class="button button-secondary" href="#products">View Product Range</a>
+          <a class="button button-primary" href="#quote">{{ t('hero.requestQuote') }}</a>
+          <a class="button button-secondary" href="#products">{{ t('hero.viewProducts') }}</a>
         </div>
 
         <div class="hero-proof" aria-label="Company proof points">
-          <span>20+ years</span>
-          <span>1,200+ workers</span>
-          <span>1M+ annual pcs</span>
+          <span>{{ t('hero.proof1') }}</span>
+          <span>{{ t('hero.proof2') }}</span>
+          <span>{{ t('hero.proof3') }}</span>
         </div>
       </div>
 
       <aside class="hero-card" aria-label="Fast sourcing form">
         <div class="hero-visual-stage">
-          <img class="hero-image" :src="shouye" alt="R&L Uniform sample room and workwear products">
+          <img class="hero-image" :src="shouye" :alt="t('hero.imageAlt')">
           <!-- <div class="hero-product-strip" aria-label="Core product examples">
             <img :src="frWorkwearImage" alt="FR coverall sample">
             <img :src="workwearImage" alt="Hi-vis workwear sample">
@@ -318,30 +421,37 @@ useHead({
         </div>
 
         <GlowBorder>
-          <form class="quick-form" @submit.prevent="handleSubmit">
-            <h2>Get Factory Quote & Sample Options</h2>
-            <p class="quick-form-intro">Send a short sourcing brief. We reply with fabric, MOQ and price direction.</p>
+          <form class="quick-form" @submit.prevent="handleSubmit($event, 'Hero quick quote form')">
+            <h2>{{ t('quickForm.title') }}</h2>
+            <p class="quick-form-intro">{{ t('quickForm.intro') }}</p>
             <label>
-              Product needed
-              <input name="product" placeholder="FR coverall, hi-vis vest..." autocomplete="off">
+              {{ t('quickForm.product') }}
+              <input name="product" :placeholder="t('quickForm.productPlaceholder')" autocomplete="off">
             </label>
             <label>
-              Target quantity
-              <input name="quantity" placeholder="e.g. 3,000 pcs" autocomplete="off">
+              {{ t('quickForm.quantity') }}
+              <input name="quantity" :placeholder="t('quickForm.quantityPlaceholder')" autocomplete="off">
             </label>
             <label>
-              Required standard
-              <input name="standard" placeholder="EN ISO 20471, FR, OEKO-TEX...">
+              {{ t('quickForm.standard') }}
+              <input name="standard" :placeholder="t('quickForm.standardPlaceholder')">
             </label>
             <label>
-              Email / WhatsApp
-              <input name="contact" placeholder="Your contact" autocomplete="email">
+              {{ t('quickForm.contact') }}
+              <input
+                name="contact"
+                :placeholder="t('quickForm.contactPlaceholder')"
+                autocomplete="email"
+                :aria-invalid="Boolean(formErrors.quick)"
+                @input="formErrors.quick = ''"
+              >
             </label>
+            <p v-if="formErrors.quick" class="form-error">{{ formErrors.quick }}</p>
             <div class="form-button-wrap">
-              <InteractiveHoverButton />
+              <InteractiveHoverButton :text="submitting ? 'Sending...' : 'Send Requirements'" :disabled="submitting" />
             </div>
-            <p v-if="submitted" class="form-note">Thanks. The production team will review your brief.</p>
-            <p v-else class="form-note">Reply target: within 24 hours</p>
+            <p v-if="submitted" class="form-note">{{ t('quickForm.thanks') }}</p>
+            <p v-else class="form-note">{{ t('quickForm.replyTarget') }}</p>
           </form>
         </GlowBorder>
       </aside>
@@ -357,12 +467,11 @@ useHead({
     <section id="products" class="section products-section">
       <div class="section-heading split-heading">
         <div>
-          <p class="eyebrow">Product range</p>
-          <h2>Built around procurement categories buyers actually search for</h2>
+          <p class="eyebrow">{{ t('products.eyebrow') }}</p>
+          <h2>{{ t('products.title') }}</h2>
         </div>
         <p>
-          Each card should answer a buyer's first question: can this factory make the garment type I
-          am sourcing, and can it support the standards my market requires?
+          {{ t('products.copy') }}
         </p>
       </div>
 
@@ -380,16 +489,15 @@ useHead({
 
     <section id="factory" class="section capability-section">
       <div class="factory-visual">
-        <img :src="gongchang" alt="R&L Uniform factory showroom and production capability">
+        <img :src="gongchang" :alt="t('factory.imageAlt')">
       </div>
       <div class="capability-copy">
-        <p class="eyebrow">Factory capability</p>
-        <h2>Make the buyer believe you can handle their order before they ask</h2>
+        <p class="eyebrow">{{ t('factory.eyebrow') }}</p>
+        <h2>{{ t('factory.title') }}</h2>
         <p>
-          Procurement teams need proof, not slogans. Scale, customization, inspection and document
-          support should be visible before they send an RFQ.
+          {{ t('factory.copy') }}
         </p>
-        <div class="factory-metric-grid" aria-label="Factory capability metrics">
+        <div class="factory-metric-grid" :aria-label="t('factory.eyebrow')">
           <article v-for="[value, label] in factoryMetrics" :key="value">
             <strong>{{ value }}</strong>
             <span>{{ label }}</span>
@@ -404,12 +512,11 @@ useHead({
     <section class="section factory-strength-section">
       <div class="section-heading split-heading">
         <div>
-          <p class="eyebrow">Factory strength</p>
-          <h2>Show the production scale behind the quote</h2>
+          <p class="eyebrow">{{ t('gallery.eyebrow') }}</p>
+          <h2>{{ t('gallery.title') }}</h2>
         </div>
         <p>
-          Factory visibility reduces B2B purchase risk. These scenes show production environment,
-          sampling, inspection and delivery capability before a buyer sends an inquiry.
+          {{ t('gallery.copy') }}
         </p>
       </div>
 
@@ -425,11 +532,11 @@ useHead({
     <section class="section section-dark process-section">
       <div class="section-heading split-heading">
         <div>
-          <p class="eyebrow">Procurement flow</p>
-          <h2>A clearer next step for buyers who are ready to source</h2>
+          <p class="eyebrow">{{ t('process.eyebrow') }}</p>
+          <h2>{{ t('process.title') }}</h2>
         </div>
         <p>
-          The page turns a vague contact action into a simple sourcing workflow with less friction.
+          {{ t('process.copy') }}
         </p>
       </div>
 
@@ -445,17 +552,16 @@ useHead({
     <section class="section video-section">
       <div class="section-heading split-heading">
         <div>
-          <p class="eyebrow">Factory video</p>
-          <h2>Let buyers see the production environment before they inquire</h2>
+          <p class="eyebrow">{{ t('video.eyebrow') }}</p>
+          <h2>{{ t('video.title') }}</h2>
         </div>
         <p>
-          A factory video helps overseas procurement teams quickly verify that the supplier is real,
-          scaled and relevant to workwear manufacturing.
+          {{ t('video.copy') }}
         </p>
       </div>
 
       <div class="video-shell">
-        <iframe src="https://www.youtube.com/embed/r_f6gNKfO4c" title="R&L Uniform factory introduction video"
+        <iframe src="https://www.youtube.com/embed/r_f6gNKfO4c" :title="t('video.titleAttr')"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen />
       </div>
@@ -463,11 +569,10 @@ useHead({
 
     <section id="partners" class="section partners-section">
       <div class="section-heading center-heading">
-        <p class="eyebrow">Cooperative partners</p>
-        <h2>Trusted by global brands and corporate uniform buyers</h2>
+        <p class="eyebrow">{{ t('partners.eyebrow') }}</p>
+        <h2>{{ t('partners.title') }}</h2>
         <p>
-          Selected cooperative brands and long-term supply references. This section helps new buyers
-          quickly understand that the factory has experience serving organized B2B programs.
+          {{ t('partners.copy') }}
         </p>
       </div>
 
@@ -482,41 +587,39 @@ useHead({
 
     <section id="standards" class="section standards-section">
       <div class="section-heading center-heading">
-        <p class="eyebrow">Trust signals</p>
-        <h2>Certificates & compliance documents available on request</h2>
+        <p class="eyebrow">{{ t('standards.eyebrow') }}</p>
+        <h2>{{ t('standards.title') }}</h2>
         <p>
-          For protective workwear, buyers need more than product photos. Put standards, testing cues
-          and document availability close to the inquiry path.
+          {{ t('standards.copy') }}
         </p>
       </div>
 
       <div class="standards-grid">
         <article>
           <strong>EN ISO 20471</strong>
-          <span>Hi-vis garment programs</span>
+          <span>{{ t('standards.hiVis') }}</span>
         </article>
         <article>
           <strong>EN ISO 11612</strong>
-          <span>FR fabric and garment options</span>
+          <span>{{ t('standards.fr') }}</span>
         </article>
         <article>
           <strong>OEKO-TEX</strong>
-          <span>Material safety documentation</span>
+          <span>{{ t('standards.oeko') }}</span>
         </article>
         <article>
           <strong>QC Reports</strong>
-          <span>Inline and final inspection</span>
+          <span>{{ t('standards.qc') }}</span>
         </article>
       </div>
 
       <div class="authoritative-certification">
-        <img :src="authoritativeCertification" alt="Authoritative certification">
+        <img :src="authoritativeCertification" :alt="t('standards.certAlt')">
         <div>
-          <p class="eyebrow">Documentation support</p>
-          <h3>Give procurement teams a reason to continue the conversation</h3>
+          <p class="eyebrow">{{ t('standards.docEyebrow') }}</p>
+          <h3>{{ t('standards.docTitle') }}</h3>
           <p>
-            Pair standard labels with real certificate images and state clearly that compliance files,
-            fabric details and inspection records can be shared during supplier evaluation.
+            {{ t('standards.docCopy') }}
           </p>
         </div>
       </div>
@@ -531,11 +634,10 @@ useHead({
 
     <section id="quote" class="section quote-section">
       <div class="quote-copy">
-        <p class="eyebrow">Start with a sourcing brief</p>
-        <h2>Send your workwear requirements</h2>
+        <p class="eyebrow">{{ t('quote.eyebrow') }}</p>
+        <h2>{{ t('quote.title') }}</h2>
         <p>
-          Get fabric suggestions, MOQ direction, sample options and quotation guidance from the factory
-          team. A clear brief helps us respond faster and more accurately.
+          {{ t('quote.copy') }}
         </p>
         <div class="contact-lines">
           <a href="mailto:renee.han@leesourcing.com.cn">renee.han@leesourcing.com.cn</a>
@@ -544,43 +646,49 @@ useHead({
       </div>
 
       <GlowBorder>
-        <form class="quote-form" @submit.prevent="handleSubmit">
-          <h3>Request pricing, MOQ and sample options</h3>
+        <form class="quote-form" @submit.prevent="handleSubmit($event, 'Main quote form')">
+          <h3>{{ t('quote.formTitle') }}</h3>
           <div class="form-row">
             <label>
-              Name
+              {{ t('quote.name') }}
               <input name="name" autocomplete="name">
             </label>
             <label>
-              Company email
-              <input name="email" autocomplete="email">
+              {{ t('quote.email') }}
+              <input
+                name="email"
+                autocomplete="email"
+                :aria-invalid="Boolean(formErrors.quote)"
+                @input="formErrors.quote = ''"
+              >
             </label>
           </div>
+          <p v-if="formErrors.quote" class="form-error">{{ formErrors.quote }}</p>
           <label>
-            Product category
+            {{ t('quote.category') }}
             <select name="category">
-              <option>FR Coveralls</option>
-              <option>Hi-Vis Workwear</option>
-              <option>Industrial Uniforms</option>
-              <option>Safety Vests</option>
-              <option>Custom Workwear Set</option>
+              <option>{{ t('products.frTitle') }}</option>
+              <option>{{ t('products.hiVisTitle') }}</option>
+              <option>{{ t('products.uniformTitle') }}</option>
+              <option>{{ t('products.vestTitle') }}</option>
+              <option>{{ t('products.customSet') }}</option>
             </select>
           </label>
           <div class="form-row">
             <label>
-              Estimated quantity
-              <input name="quantity" placeholder="e.g. 5,000 pcs">
+              {{ t('quote.quantity') }}
+              <input name="quantity" :placeholder="t('quote.quantityPlaceholder')">
             </label>
             <label>
-              Destination market
-              <input name="market" placeholder="Germany, UAE, USA...">
+              {{ t('quote.market') }}
+              <input name="market" :placeholder="t('quote.marketPlaceholder')">
             </label>
           </div>
           <label>
-            Requirements
-            <textarea name="message" rows="5" placeholder="Fabric, certification, logo, sizes, packaging..."></textarea>
+            {{ t('quote.requirements') }}
+            <textarea name="message" rows="5" :placeholder="t('quote.requirementsPlaceholder')"></textarea>
           </label>
-          <button type="submit">Get Factory Quote</button>
+          <button type="submit" :disabled="submitting">{{ submitting ? 'Sending...' : t('quote.submit') }}</button>
         </form>
       </GlowBorder>
     </section>
@@ -590,12 +698,14 @@ useHead({
         <img :src="logoImage" alt="R&L Uniform logo">
         <div>
           <strong>R&L Uniform</strong>
-          <span>Workwear manufacturer for global B2B buyers</span>
+          <span>{{ t('footer.tagline') }}</span>
         </div>
       </div>
-      <a href="#quote">Request Quote</a>
+      <a href="#quote">{{ t('footer.requestQuote') }}</a>
     </footer>
 
-    <a class="mobile-sticky-cta" href="#quote">Get Quote</a>
+    <a class="mobile-sticky-cta" href="#quote">{{ t('nav.quote') }}</a>
+    <TimedInquiryModal :open="timedInquiryOpen" :submitting="submitting" @close="closeTimedInquiry" @submit="handleTimedInquirySubmit" />
+    <InquirySuccessModal :open="successModalOpen" @close="successModalOpen = false" />
   </main>
 </template>

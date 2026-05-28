@@ -1,8 +1,23 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   devtools: { enabled: false },
-  modules: ['@nuxt/ui','motion-v/nuxt'],
+  modules: ['@nuxt/ui', 'motion-v/nuxt', '@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
+  ui: {
+    fonts: false
+  },
+  i18n: {
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    langDir: 'locales',
+    locales: [
+      { code: 'en', name: 'English', file: 'en.json' },
+      { code: 'de', name: 'Deutsch', file: 'de.json' },
+      { code: 'fr', name: 'French', file: 'fr.json' },
+      { code: 'es', name: 'Spanish', file: 'es.json' },
+      { code: 'ar', name: 'Arabic', file: 'ar.json', dir: 'rtl' }
+    ]
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
@@ -24,5 +39,13 @@ export default defineNuxtConfig({
     prerender: {
       routes: ['/']
     }
+  },
+  runtimeConfig: {
+    smtpHost: process.env.SMTP_HOST,
+    smtpPort: process.env.SMTP_PORT,
+    smtpUser: process.env.SMTP_USER,
+    smtpPass: process.env.SMTP_PASS,
+    mailTo: process.env.MAIL_TO,
+    public: {}
   }
 })

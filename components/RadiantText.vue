@@ -21,7 +21,8 @@ withDefaults(
 <style scoped>
 .radiant-text {
   position: relative;
-  display: inline;
+  display: inline-block;
+  overflow: hidden;
   color: #ffffff;
   background:
     linear-gradient(
@@ -40,6 +41,16 @@ withDefaults(
   -webkit-text-fill-color: transparent;
   animation: radiant-sweep var(--radiant-duration) linear infinite;
   text-shadow: 0 0 34px rgba(232, 93, 36, 0.16);
+}
+
+.radiant-text :deep(*) {
+  color: transparent;
+  background: inherit;
+  background-size: inherit;
+  background-position: inherit;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 @keyframes radiant-sweep {
